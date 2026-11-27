@@ -4,19 +4,138 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>رفيق المسلم</title>
-  <style>
-    body {
-      margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: linear-gradient(135deg, #062c22, #0d4a3a);
-      color: #f5f5f5; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; height: 100vh;
-    }
-    h1 { color: #e5c158; font-size: 2.8rem; margin-bottom: 10px; }
-    p { opacity: 0.9; font-size: 1.2rem; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>رفيق المسلم</h1>
-  <p>نسخة سطح المكتب الاحترافية — قيد التطوير</p>
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-logo">☪</div>
+      <div class="brand-text">
+        <h1>رفيق المسلم</h1>
+        <p id="greeting-text">طاب يومك بذكر الله</p>
+      </div>
+    </div>
+    <button class="theme-btn" id="theme-toggle" title="تبديل المظهر">☀</button>
+  </header>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <button class="nav-item active" data-page="home"><span class="icon">🏠</span><span>الرئيسية</span></button>
+      <button class="nav-item" data-page="quran"><span class="icon">📖</span><span>القرآن</span></button>
+      <button class="nav-item" data-page="azkar"><span class="icon">📿</span><span>الأذكار</span></button>
+      <button class="nav-item" data-page="hadith"><span class="icon">📜</span><span>الحديث</span></button>
+      <button class="nav-item" data-page="more"><span class="icon">🧭</span><span>المزيد</span></button>
+    </nav>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page active">
+          <div class="prayer-card">
+            <div class="card-top-bar">
+              <button class="pill-btn" id="city-btn">📍 <span id="city-name">القاهرة، مصر</span></button>
+              <div class="pill-btn gold">📅 سجلي (<span id="prayer-log-count">0</span>)</div>
+            </div>
+
+            <div class="next-prayer-box">
+              <div>
+                <div class="next-prayer-label">الصلاة القادمة</div>
+                <div class="next-prayer-name" id="next-prayer-name">--</div>
+              </div>
+              <div style="text-align: left;">
+                <div class="next-prayer-label">الوقت المتبقي</div>
+                <div class="countdown-time" id="countdown">--:--:--</div>
+              </div>
+            </div>
+
+            <div class="date-bar">
+              <div id="hijri-date">--</div>
+              <div class="gregorian" id="gregorian-date">--</div>
+            </div>
+
+            <div class="prayers-grid" id="prayers-grid"></div>
+
+            <div class="night-times">
+              <div class="night-box"><span>🌙 منتصف الليل الشرعي</span><strong id="midnight-time">--:--</strong></div>
+              <div class="night-box"><span>✨ الثلث الأخير من الليل</span><strong id="last-third-time">--:--</strong></div>
+            </div>
+
+            <div class="muezzin-bar">
+              <div class="muezzin-info">
+                <button class="play-circle" id="preview-btn" title="معاينة الأذان">▶</button>
+                <div>
+                  <div style="font-size: 0.78rem; color: #a7c9be;">المؤذن الافتراضي</div>
+                  <div id="current-muezzin-name" style="font-weight: 700;">جاري التحميل...</div>
+                </div>
+              </div>
+              <button class="muezzin-btn" id="open-muezzins-btn">المؤذنين</button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <div class="section-title">وردي اليومي</div>
+              <span id="wird-progress" style="color: var(--emerald); font-size: 0.85rem; font-weight: 700;">0% مكتمل</span>
+            </div>
+            <div class="wird-list" id="wird-list"></div>
+          </div>
+        </section>
+
+        <!-- QURAN -->
+        <section id="page-quran" class="page">
+          <div class="section-card coming-soon">
+            <h2>📖 المصحف الشريف</h2>
+            <p>سيتم تفعيل المصحف الكامل والتفسير في المرحلة القادمة من التطوير.</p>
+          </div>
+        </section>
+
+        <!-- AZKAR -->
+        <section id="page-azkar" class="page">
+          <div class="section-card coming-soon">
+            <h2>📿 الأذكار والسبحة الإلكترونية</h2>
+            <p>سيتم إضافة أذكار الصباح والمساء والسبحة في المرحلة القادمة.</p>
+          </div>
+        </section>
+
+        <!-- HADITH -->
+        <section id="page-hadith" class="page">
+          <div class="section-card coming-soon">
+            <h2>📜 مكتبة الأحاديث النبوية</h2>
+            <p>سيتم ربط كتب الحديث الستة أوفلاين في المرحلة القادمة.</p>
+          </div>
+        </section>
+
+        <!-- MORE -->
+        <section id="page-more" class="page">
+          <div class="section-card">
+            <div class="section-header">
+              <div class="section-title">عن التطبيق وحقوق الملكية</div>
+            </div>
+            <p style="line-height: 1.8; color: var(--text-muted); margin-bottom: 12px;">
+              تطبيق <strong>رفيق المسلم</strong> لسطح المكتب — الإصدار 1.0.0<br>
+              © 2026 جميع الحقوق محفوظة لتطبيق رفيق المسلم — تطوير: مازن.
+            </p>
+            <p style="font-size: 0.85rem; color: var(--gold-soft);">
+              الموقع الرسمي: https://sonjinwoo10s-hash.github.io/adhan-repo/
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Muezzins Modal -->
+  <div class="modal-overlay" id="muezzin-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>🎙️ مكتبة المؤذنين</strong>
+        <button class="close-btn" id="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body" id="muezzin-list">جاري تحميل قائمة المؤذنين...</div>
+    </div>
+  </div>
+
+  <audio id="azan-audio"></audio>
+  <script src="app.js"></script>
 </body>
 </html>
