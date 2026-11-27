@@ -319,3 +319,88 @@ body {
   text-align: center; padding: 60px 20px; color: var(--text-muted);
 }
 .coming-soon h2 { color: var(--gold-soft); margin-bottom: 10px; }
+
+/* Phase 4 Additions */
+.tabs-bar {
+  display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.tab-btn {
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  color: var(--text-muted); padding: 8px 16px; border-radius: 10px;
+  cursor: pointer; font-family: inherit; font-size: 0.9rem;
+}
+.tab-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); font-weight: 700; }
+
+.search-input {
+  width: 100%; padding: 11px 14px; border-radius: 12px;
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  color: var(--text-main); font-family: inherit; font-size: 0.95rem;
+  margin-bottom: 14px; outline: none;
+}
+.search-input:focus { border-color: var(--gold); }
+
+.surah-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+.surah-card {
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 12px 14px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: 0.2s;
+}
+.surah-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.surah-num {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(212,175,55,0.15); color: var(--gold-soft);
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700;
+}
+
+.ayah-reader {
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 16px; padding: 22px; line-height: 2.3; text-align: justify;
+}
+.ayah-num {
+  display: inline-block; padding: 0 7px; margin: 0 4px;
+  border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-soft);
+  font-size: 0.78em;
+}
+
+.tasbih-box {
+  text-align: center; padding: 28px 16px;
+}
+.tasbih-circle {
+  width: 170px; height: 170px; border-radius: 50%; margin: 18px auto;
+  background: radial-gradient(circle, #14533e, #0b2e23);
+  border: 3px solid var(--gold); color: #fff;
+  font-size: 2.8rem; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35); transition: 0.1s;
+}
+.tasbih-circle:active { transform: scale(0.95); }
+
+.zikr-card {
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 14px; padding: 16px; margin-bottom: 10px; cursor: pointer;
+  transition: 0.2s;
+}
+.zikr-card.done { border-color: var(--emerald); opacity: 0.65; }
+.zikr-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 10px; font-size: 0.85rem; color: var(--gold-soft);
+}
+
+.accordion-item {
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 14px; margin-bottom: 10px; overflow: hidden;
+}
+.accordion-header {
+  width: 100%; background: transparent; border: none; color: var(--text-main);
+  padding: 15px 18px; text-align: right; font-family: inherit;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.accordion-body {
+  display: none; padding: 0 18px 16px; color: var(--text-muted); line-height: 1.9;
+}
+.accordion-item.open .accordion-body { display: block; }

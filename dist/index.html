@@ -29,7 +29,7 @@
 
     <main class="main-content">
       <div class="container">
-        <!-- HOME PAGE -->
+        <!-- HOME -->
         <section id="page-home" class="page active">
           <div class="prayer-card">
             <div class="card-top-bar">
@@ -83,35 +83,110 @@
 
         <!-- QURAN -->
         <section id="page-quran" class="page">
-          <div class="section-card coming-soon">
-            <h2>📖 المصحف الشريف</h2>
-            <p>سيتم تفعيل المصحف الكامل والتفسير في المرحلة القادمة من التطوير.</p>
+          <div id="quran-list-view">
+            <input type="text" class="search-input" id="surah-search" placeholder="ابحث عن سورة (مثلاً: البقرة، الكهف، يس)...">
+            <div class="surah-grid" id="surah-grid">جاري تحميل فهرس السور...</div>
+          </div>
+          <div id="quran-reader-view" style="display:none;">
+            <div class="section-header">
+              <button class="pill-btn" style="background:var(--bg-surface); color:var(--text-main);" id="back-to-surahs">→ العودة للفهرس</button>
+              <strong id="reader-surah-title" style="color:var(--gold-soft); font-size:1.2rem;"></strong>
+              <div style="display:flex; gap:6px;">
+                <button class="pill-btn" style="background:var(--bg-surface); color:var(--text-main);" id="font-inc">أ+</button>
+                <button class="pill-btn" style="background:var(--bg-surface); color:var(--text-main);" id="font-dec">أ-</button>
+              </div>
+            </div>
+            <div class="ayah-reader" id="ayah-container" style="font-size: 22px;"></div>
           </div>
         </section>
 
-        <!-- AZKAR -->
+        <!-- AZKAR & TASBIH -->
         <section id="page-azkar" class="page">
-          <div class="section-card coming-soon">
-            <h2>📿 الأذكار والسبحة الإلكترونية</h2>
-            <p>سيتم إضافة أذكار الصباح والمساء والسبحة في المرحلة القادمة.</p>
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-azkar="sabah">أذكار الصباح</button>
+            <button class="tab-btn" data-azkar="masaa">أذكار المساء</button>
+            <button class="tab-btn" data-azkar="prayer">بعد الصلاة</button>
+            <button class="tab-btn" data-azkar="tasbih">السبحة الإلكترونية</button>
+          </div>
+          <div id="azkar-container"></div>
+          <div id="tasbih-view" class="section-card tasbih-box" style="display:none;">
+            <select id="tasbih-phrase" class="search-input" style="max-width:300px; margin:0 auto 10px;">
+              <option>سبحان الله</option>
+              <option>الحمد لله</option>
+              <option>الله أكبر</option>
+              <option>لا إله إلا الله</option>
+              <option>أستغفر الله العظيم</option>
+              <option>اللهم صل وسلم على نبينا محمد</option>
+            </select>
+            <button class="tasbih-circle" id="tasbih-btn">0</button>
+            <div style="margin-bottom:12px; color:var(--text-muted);">المجموع الكلي: <strong id="tasbih-total" style="color:var(--gold-soft);">0</strong></div>
+            <button class="pill-btn" style="margin:0 auto; background:rgba(239,68,68,0.15); color:#f87171;" id="tasbih-reset">تصفير العداد</button>
           </div>
         </section>
 
         <!-- HADITH -->
         <section id="page-hadith" class="page">
-          <div class="section-card coming-soon">
-            <h2>📜 مكتبة الأحاديث النبوية</h2>
-            <p>سيتم ربط كتب الحديث الستة أوفلاين في المرحلة القادمة.</p>
-          </div>
+          <div class="tabs-bar" id="hadith-books-bar"></div>
+          <div id="hadith-content" class="section-card">اختر كتاباً من الأعلى لتصفح الأحاديث النبوية.</div>
         </section>
 
         <!-- MORE -->
         <section id="page-more" class="page">
+          <div class="section-title" style="margin-bottom:12px;">أدلة العبادات الميسرة</div>
+
+          <div class="accordion-item">
+            <button class="accordion-header"><span>صفة الوضوء الصحيح خطوة بخطوة</span><span>⌄</span></button>
+            <div class="accordion-body">
+              1. النية بالقلب والتسمية (بسم الله).<br>
+              2. غسل الكفين ثلاث مرات.<br>
+              3. المضمضة والاستنشاق ثلاث مرات.<br>
+              4. غسل الوجه كاملاً ثلاث مرات.<br>
+              5. غسل اليدين إلى المرفقين ثلاثاً (اليمنى ثم اليسرى).<br>
+              6. مسح الرأس والأذنين مرة واحدة.<br>
+              7. غسل الرجلين إلى الكعبين ثلاثاً (اليمنى ثم اليسرى).
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header"><span>صفة الصلاة الصحيحة</span><span>⌄</span></button>
+            <div class="accordion-body">
+              1. استقبال القبلة وتكبيرة الإحرام (الله أكبر).<br>
+              2. دعاء الاستفتاح ثم الفاتحة وما تيسر من القرآن.<br>
+              3. الركوع باطمئنان وقول (سبحان ربي العظيم) ثلاثاً.<br>
+              4. الاعتدال من الركوع وقول (سمع الله لمن حمده، ربنا ولك الحمد).<br>
+              5. السجود على الأعضاء السبعة وقول (سبحان ربي الأعلى) ثلاثاً.<br>
+              6. الجلوس بين السجدتين ثم السجدة الثانية.<br>
+              7. التشهد والصلاة الإبراهيمية ثم التسليم يميناً وشمالاً.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header"><span>السنن الرواتب وفضلها</span><span>⌄</span></button>
+            <div class="accordion-body">
+              • ركعتان قبل الفجر.<br>
+              • أربع ركعات قبل الظهر (مثنى مثنى) وركعتان بعده.<br>
+              • ركعتان بعد المغرب.<br>
+              • ركعتان بعد العشاء.<br>
+              • نوافل مستحبة: صلاة الضحى وصلاة الوتر قبل النوم.
+            </div>
+          </div>
+
+          <div class="section-card" style="margin-top:16px;">
+            <div class="section-header">
+              <div class="section-title">النسخ الاحتياطي والبيانات</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="muezzin-btn" id="export-backup-btn">تصدير نسخة احتياطية</button>
+              <button class="pill-btn" style="background:var(--bg-card);" id="import-backup-btn">استيراد نسخة احتياطية</button>
+              <input type="file" id="import-file-input" accept=".json" style="display:none;">
+            </div>
+          </div>
+
           <div class="section-card">
             <div class="section-header">
               <div class="section-title">عن التطبيق وحقوق الملكية</div>
             </div>
-            <p style="line-height: 1.8; color: var(--text-muted); margin-bottom: 12px;">
+            <p style="line-height: 1.8; color: var(--text-muted); margin-bottom: 10px;">
               تطبيق <strong>رفيق المسلم</strong> لسطح المكتب — الإصدار 1.0.0<br>
               © 2026 جميع الحقوق محفوظة لتطبيق رفيق المسلم — تطوير: مازن.
             </p>
@@ -137,5 +212,6 @@
 
   <audio id="azan-audio"></audio>
   <script src="app.js"></script>
+  <script src="features.js"></script>
 </body>
 </html>
