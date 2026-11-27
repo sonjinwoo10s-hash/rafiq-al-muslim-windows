@@ -1,9 +1,12 @@
-name: Build Windows Installer (MSI)
+name: Build & Release Windows MSI
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -32,8 +35,15 @@ jobs:
       - name: Build Tauri Windows App (MSI Only)
         run: npx tauri build
 
-      - name: Upload Windows Installer (MSI)
-        uses: actions/upload-artifact@v4
+      - name: Rename MSI for Direct Download
+        shell: pwsh
+        run: |
+          $msi = Get-ChildItem src-tauri/target/release/bundle/msi/*.msi | Select-Object -First 1
+          Copy-Item $msi.FullName -Destination "RafiqAlMuslim-Setup.msi"
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: RafiqAlMuslim-Windows-MSI
-          path: src-tauri/target/release/bundle/msi/*.msi
+          tag_name: v1.0.0
+          name: "رفيق المسلم للويندوز - الإصدار 1.0.0"
+          files: RafiqAlMuslim-Setup.msi
