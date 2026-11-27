@@ -33,7 +33,7 @@ jobs:
           npx tauri icon app-icon.png
 
       - name: Build Tauri Windows App (MSI Only)
-        run: npx tauri build
+        run: npx tauri build --bundles msi
 
       - name: Rename MSI for Direct Download
         shell: pwsh
